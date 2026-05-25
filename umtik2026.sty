@@ -1,0 +1,119 @@
+%% ============================================================================
+%%  umtik2026.sty
+%%  LaTeX style for the UMTIK 2026 manuscript template
+%%  21st International Conference on Machine Design and Production
+%%  August 19-21, 2026, Istanbul, Turkiye
+%% ----------------------------------------------------------------------------
+%%  Template name : UMTIK 2026 Manuscript LaTeX Template (English / Turkish)
+%%  Based on      : Official UMTIK 2026 MS-Word template
+%%                  (Templateumtik2026_English.docx)
+%%  Date          : 2026-05-22
+%%  Version       : 1.0
+%%  License       : CC BY 4.0
+%%  Repository    : https://github.com/bankh/UMTIK_Template_EN-TR
+%%  Prepared by   : Hasan Sinan Bank
+%%  Email         : sinan.bank@colostate.edu
+%%  Affiliation   : Colorado State University
+%%  Description   : Reproduces the formatting rules of the official UMTIK 2026
+%%                  manuscript template (page layout, fonts, running header,
+%%                  headings, spacing) so authors can prepare papers in LaTeX.
+%% ----------------------------------------------------------------------------
+%%  Usage:
+%%      \documentclass[11pt,a4paper]{article}
+%%      \usepackage{umtik2026}
+%% ============================================================================
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{umtik2026}[2026/05/22 v1.0 UMTIK 2026 manuscript style]
+
+%% ---- Encoding and fonts ----------------------------------------------------
+%% The Word template uses Arial 11pt for the body and Times New Roman 9pt in
+%% the running header.  We map Arial -> Helvetica (helvet) and Times New Roman
+%% -> Times (mathptmx), and make the whole document sans-serif by default.
+\RequirePackage[T1]{fontenc}
+\RequirePackage[utf8]{inputenc}
+\RequirePackage{mathptmx}                  % Times for \rmfamily (header) and math
+\RequirePackage{helvet}                    % Helvetica = Arial substitute
+\renewcommand{\familydefault}{\sfdefault}  % body text in sans-serif (Arial)
+
+%% ---- Page geometry: A4, 2.5 cm margins -------------------------------------
+\RequirePackage[a4paper,top=2.5cm,bottom=2.5cm,left=2.5cm,right=2.5cm,
+                headheight=40pt,headsep=14pt]{geometry}
+
+%% ---- Useful packages -------------------------------------------------------
+\RequirePackage{graphicx}
+\RequirePackage[fleqn]{amsmath}            % left-aligned equations
+\setlength{\mathindent}{0pt}              % ... flush to the left margin
+\RequirePackage{enumitem}
+\RequirePackage{caption}
+\RequirePackage{setspace}                  % 1.5 line spacing (Word: line=360 auto)
+\RequirePackage[hidelinks]{hyperref}
+\RequirePackage{microtype}                 % better justification & character protrusion
+
+%% ---- Running header with the conference logo -------------------------------
+\RequirePackage{fancyhdr}
+%% The two header text lines.  Override them in the preamble of a document to
+%% switch language, e.g. for the Turkish version:
+%%   \renewcommand{\umtikheaderlineone}{21.\,Uluslararas\i\ Makina ...}
+\newcommand{\umtikheaderlineone}{The 21\textsuperscript{st} International Conference on Machine Design and Production}
+\newcommand{\umtikheaderlinetwo}{August 19--21, 2026, Istanbul, Türkiye}
+%% Logo and the two-line conference text sit side by side as a single
+%% left-aligned block (the Word template left-indents the text and places the
+%% logo right beside it), both vertically centred on each other.
+\newcommand{\umtik@header}{%
+  \raisebox{-0.45\height}{\includegraphics[height=11.4mm]{umtik_logo.jpeg}}%
+  \hspace{0.3cm}%
+  \raisebox{-0.5\height}{%
+    \rmfamily\fontsize{9}{11}\selectfont
+    \shortstack[l]{\umtikheaderlineone\\[1pt]\umtikheaderlinetwo}}%
+}
+\fancypagestyle{umtik}{%
+  \fancyhf{}%                              % clear all (no page numbers!)
+  \renewcommand{\headrulewidth}{0pt}%
+  \renewcommand{\footrulewidth}{0pt}%
+  \fancyhead[L]{\umtik@header}%
+}
+\pagestyle{umtik}
+\let\ps@plain\ps@umtik                     % first page = same header, no number
+
+%% ---- Paragraph layout ------------------------------------------------------
+%% Matches the Word template: 1.5 line spacing, flush-left paragraphs with no
+%% indentation, and 6 pt of space after each paragraph (Word: after=120 twips).
+\onehalfspacing                                % 1.5 line spacing
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt plus 1pt minus 1pt}   % Word "space after" = 6 pt
+\setlength{\emergencystretch}{2em}             % avoid overfull lines when justified
+\setlist{topsep=0pt,partopsep=0pt,parsep=0pt,itemsep=6pt,leftmargin=*}
+
+%% ---- Captions: "Table 5. ..." / "Figure 5. ...", centered ------------------
+\captionsetup{labelsep=period,justification=centering,
+              singlelinecheck=true,font=normalsize}
+
+%% ============================================================================
+%%  Document-element macros
+%% ============================================================================
+
+%% \umtiktitle{...} : paper title, Arial 12pt bold, capitals, flush left.
+\newcommand{\umtiktitle}[1]{%
+  \begingroup\raggedright\fontsize{12}{14.4}\selectfont\bfseries #1\par\endgroup}
+
+%% \umtikauthor{NAME LASTNAME}{e-mail}{Affiliation, ZIP, City, Country}
+%% Name in bold (last name in capitals), e-mail in italics, then affiliation.
+\newcommand{\umtikauthor}[3]{%
+  \textbf{#1}, \textit{#2} #3\par}
+
+%% \umtikheading{1. SECTION NAME} : main heading, bold capitals.
+%% One blank line separates it from the previous paragraph (Word inserts an
+%% empty paragraph before every main heading).
+\newcommand{\umtikheading}[1]{%
+  \par\addvspace{\baselineskip}%
+  {\bfseries #1}\par}
+
+%% \umtiksecondary{Name} : secondary heading, bold, title case.
+\newcommand{\umtiksecondary}[1]{%
+  {\bfseries #1}\par}
+
+%% \umtiksub{Word} : run-in subheading -- an underlined word; the text of the
+%% paragraph continues after it, e.g.  \umtiksub{Subheadings}: text ...
+\newcommand{\umtiksub}[1]{\underline{#1}}
+
+\endinput

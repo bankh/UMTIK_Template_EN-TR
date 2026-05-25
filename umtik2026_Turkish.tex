@@ -1,0 +1,163 @@
+%% ============================================================================
+%%  UMTIK 2026 -- Bildiri sablonu (Turkce)
+%%  21. Uluslararasi Makina Tasarim ve Imalat Konferansi
+%%  19-21 Agustos 2026, Istanbul, Turkiye
+%% ----------------------------------------------------------------------------
+%%  Sablon adi     : UMTIK 2026 Bildiri LaTeX Sablonu (Turkce)
+%%  Kaynak         : Resmi UMTIK 2026 MS-Word sablonu
+%%                   (Templateumtik2026_English.docx)
+%%  Tarih          : 2026-05-22
+%%  Surum          : 1.0
+%%  Lisans         : CC BY 4.0
+%%  Depo           : https://github.com/bankh/UMTIK_Template_EN-TR
+%%  Hazirlayan     : Hasan Sinan Bank
+%%  E-posta        : sinan.bank@colostate.edu
+%%  Kurum          : Colorado State University
+%% ----------------------------------------------------------------------------
+%%  pdflatex ile derleyin (ust bilgi oturana kadar iki kez calistirin):
+%%      pdflatex umtik2026_Turkish
+%%      pdflatex umtik2026_Turkish
+%% ============================================================================
+\documentclass[11pt,a4paper]{article}
+\usepackage{umtik2026}
+
+%% Üst bilgiyi Türkçeye çevir (varsayılan İngilizce metni geçersiz kıl).
+\renewcommand{\umtikheaderlineone}{21.\ Uluslararası Makina Tasarım ve İmalat Konferansı}
+\renewcommand{\umtikheaderlinetwo}{19--21 Ağustos 2026, İstanbul, Türkiye}
+
+\begin{document}
+
+%% ---- Başlık ----------------------------------------------------------------
+\umtiktitle{21.\ ULUSLARARASI MAKİNA TASARIM VE İMALAT KONFERANSI:
+BİLDİRİ HAZIRLAMA KILAVUZU}
+
+%% ---- Yazarlar --------------------------------------------------------------
+\umtikauthor{S. Engin KILIÇ}{engin.kilic@atilim.edu.tr}{Atılım Üniversitesi, 06830, Ankara, Türkiye}
+\umtikauthor{Mustafa Cemal ÇAKIR}{cemal@uludag.edu.tr}{Bursa Uludağ Üniversitesi, 16059, Bursa, Türkiye}
+
+%% ---- Özet ------------------------------------------------------------------
+\umtikheading{ÖZET}
+Bu kılavuz, UMTIK 2026'da bir bildiri sunmak isteyenler için, bildirilerin
+içeriğinin ve görünümünün hazırlanmasında gerekli kuralları sağlamak amacıyla
+hazırlanmıştır. Bu belge, aşağıda verilen gerekliliklere uygun olarak yazılmış
+bir bildirinin görünümüne sahiptir. Tüm yazarların bu kurallara titizlikle
+uymaları beklenmektedir.
+
+\textbf{Anahtar Kelimeler:} Bildiriler, Hazırlama kılavuzu
+
+%% ---- 1. Bildiri türleri ----------------------------------------------------
+\umtikheading{1. BİLDİRİ TÜRLERİ}
+Konferansta sunulan tüm bildirilerin, makina tasarımı ve imalatı alanındaki
+araştırma ve uygulamalara ilişkin özgün yaklaşımları, gelişmeleri,
+iyileştirmeleri ve sonuçları yansıtması beklenmektedir. Bildiriler üç kategoride
+değerlendirilecektir:
+
+\begin{enumerate}[label=\arabic*)]
+  \item Temel ve uygulamalı araştırma bildirileri;
+  \item Tasarım ve imalat uygulamalarına ilişkin bildiriler;
+  \item Genel derleme bildirileri.
+\end{enumerate}
+
+%% ---- 2. Bildiri yapısı -----------------------------------------------------
+\umtikheading{2. BİLDİRİ YAPISI}
+Her bildiri aşağıdaki yapıya ve sıraya sahip olmalıdır:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Bildiri Başlığı:} Şablonda belirtildiği gibi bir veya daha fazla
+        satırda, sola hizalı, kalın büyük harflerle yazılır.
+  \item \textbf{Yazarların İsimleri, E-postaları ve Kurumları:} Yazarların
+        isimleri sola hizalı ve soyadları büyük harflerle yazılır. E-posta adresi
+        italik yazılır. Her yazarın kurumu, yazarın e-postasından sonra bir
+        boşluk bırakılarak, ardından şehir ve ülke gelecek şekilde yazılır.
+  \item \textbf{Özet:} Çalışmanın 100 kelimeyi geçmeyen kısa bir açıklaması ana
+        başlığın altında verilir.
+  \item \textbf{Anahtar Kelimeler:} Çalışmayı tanımlayan anahtar kelimeler
+        verilmelidir.
+  \item \textbf{Ana Metin:} Genel kurallar bir sonraki bölümde verilmiştir. Tam
+        bildirinin hacminin 15 sayfadan az olması beklenmektedir.
+  \item \textbf{Teşekkür:} Çalışmayı destekleyen kurumun adı bir ana başlığın
+        altında belirtilebilir.
+  \item \textbf{Kaynaklar:} Atıf biçimi ve atıf yapılan kaynakların biçimi bir
+        sonraki bölümde verilmiştir.
+  \item \textbf{Ekler:} Ana metinde sunulması gerekli olmayan tüm ek bilgiler,
+        bir ana başlık altında eklerde verilir.
+\end{enumerate}
+
+%% ---- 3. Yazım kuralları ----------------------------------------------------
+\umtikheading{3. YAZIM KURALLARI}
+Bildiriler, bu şablon belge kullanılarak Microsoft Word düzenleyicisinin son
+sürümlerinden biriyle yazılmalıdır. Şablon ayarları kesinlikle
+değiştirilmemelidir. Bu kılavuz, kurallara uygun olarak yazılmış bir bildiri
+biçiminde hazırlanmıştır.
+
+\umtiksecondary{Paragraflar}
+Bir paragraf, satır başında girinti olmadan başlar ve ardışık paragraflar
+arasında bir boş satır bırakılır.
+
+\umtiksecondary{Başlıklar}
+Ana Başlıklar: ``ÖZET'', ``GİRİŞ'', ``KAYNAKLAR'' gibi ana başlıklar
+\textbf{kalın büyük harflerle} yazılır ve numaralandırılır. Bir ana başlığı
+önceki paragraftan bir boş satır ayırır.
+
+\textbf{İkincil Başlıklar}: İkincil başlıklar, kelimelerin ilk harfi büyük olacak
+şekilde kalın harflerle yazılır.
+
+\umtiksub{Alt Başlıklar}: Alt başlıklar, baş harfi büyük olan altı çizili
+kelimelerdir. Metin ``:'' işaretinden sonra devam eder.
+
+\umtiksecondary{Tablolar}
+Her tablo, ilk kez atıfta bulunulduğu sayfanın altında veya bir sonraki sayfanın
+üstünde ortalanır. Tablo başlığı üstte, ortalanmış ve numaralandırılmış olarak
+yazılır.
+
+Örnek:
+
+\begin{center}
+Tablo 5. Farklı Ölçümlerdeki Sıcaklık Profili.
+\end{center}
+
+\umtiksecondary{Şekiller/Resimler}
+Şekil başlığının her şeklin altına yazılması dışında, Tablolardaki kurallar
+geçerlidir. Şekillerde okunması gereken her şey yeterince büyük olmalıdır.
+Herhangi bir şekil/resim (S/B veya renkli) yeterince yüksek kontrasta sahip
+olmalıdır. Renkli resimler ve şekiller, bildirilerin basılı versiyonunda S/B
+(siyah/beyaz) olarak basılacaktır.
+
+\umtiksecondary{Denklemler}
+Tüm denklemler, denklem numarası sağ tarafta parantez içinde ``( )'' görünecek
+şekilde bir satırda sola hizalanır.
+
+\umtiksecondary{Sayfa Numaraları}
+Sayfaları numaralandırmayın.
+
+%% ---- Kaynaklar -------------------------------------------------------------
+\umtikheading{KAYNAKLAR}
+Metin içindeki kaynaklar, köşeli parantez içinde
+``[Yazar\_\allowbreak Soyadı, Yayın\_\allowbreak Yılı]'' şeklinde verilir. Dergi
+makaleleri, kitaplar, tezler ve bildiri kitaplarında yayımlanan bildirilerin
+yazım örnekleri aşağıda verilmiştir:
+
+\begin{enumerate}[label=\arabic*.]
+  \item \textbf{Ritchie, G.S. (1983),} ``Nonlinear Dynamic Characteristics of
+        Finite Journal Bearing'', Trans. ASME, J. Lub. Tech., Vol.1, No.3,
+        pp 375--376.
+  \item \textbf{Kincaid, D. and Cheney, W., (1991),} Numerical Analysis,
+        Brooks/Cole Publ. Com.
+  \item \textbf{Erda, G., (1983),} ``Free Vibration Analysis of Beams and Plates
+        Using Finite Element Method'', M.\,Sc. Thesis, METU Mech. Dept.
+  \item \textbf{Ulukan, L., (1984),} ``Konstrüksiyon Tekniği Kontrüksiyon
+        Bilimi'', Proceedings of 1\textsuperscript{st} National Machine Design
+        \& Prod. Congress, pp 1--14.
+\end{enumerate}
+
+%% ---- Ek --------------------------------------------------------------------
+\umtikheading{EK}
+
+\umtiksecondary{BİLDİRİLERİN GÖNDERİLMESİ}
+Yukarıdaki kurallara tam olarak uygun şekilde yazılan bildiriler, UMTIK web
+sitesinin (umtik.com) ``Bildirilerin Gönderilmesi'' düğmesine tıklanarak
+ulaşılabilen UMTIK 2026'nın CMT Sitesi üzerinden çevrimiçi olarak gönderilmelidir.
+Yazar bilgi formu/formları (kısa özgeçmişler) da ayrı dosya(lar) olarak
+girilmelidir.
+
+\end{document}
